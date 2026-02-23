@@ -1,0 +1,97 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:#f4f4f4;
+}
+
+/* Container */
+.container{
+    width:700px;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+}
+
+h1{
+    text-align: left;
+    margin-bottom:20px;
+    font-weight: 100;
+}
+h2{
+    text-align: left;
+    margin-bottom:20px;
+    font-weight: 100;
+}
+
+/* Hide Radio Buttons */
+input[type="radio"]{
+    display:none;
+}
+
+/* Wrapper for left-right layout */
+.tabs-wrapper{
+    display:flex;
+}
+
+/* Left Tabs */
+.tabs{
+    width:200px;
+    display:flex;
+    flex-direction:column;
+}
+
+.tabs label{
+    padding:12px;
+    margin-bottom:8px;
+    background:white;       /* Normal button white */
+    color:purple;           /* Text purple */
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.tabs label i{
+    margin-right:8px;
+}
+
+/* Active Button Style */
+#home:checked ~ .tabs-wrapper .tabs label[for="home"],
+#blog:checked ~ .tabs-wrapper .tabs label[for="blog"],
+#help:checked ~ .tabs-wrapper .tabs label[for="help"],
+#code:checked ~ .tabs-wrapper .tabs label[for="code"],
+#about:checked ~ .tabs-wrapper .tabs label[for="about"]{
+    background:purple;      
+    color:white;             
+    border-radius: 35px;
+    height: 50px;
+    width: 130px;   
+    text-align: center; 
+}
+
+/* Right Content */
+.content{
+    flex:1;
+    padding-left:20px;
+}
+
+.content .box{
+    display:none;
+   
+}
+
+/* Show content based on checked radio button */
+#home:checked ~ .tabs-wrapper .content .home,
+#blog:checked ~ .tabs-wrapper .content .blog,
+#help:checked ~ .tabs-wrapper .content .help,
+#code:checked ~ .tabs-wrapper .content .code,
+#about:checked ~ .tabs-wrapper .content .about{
+    display:block;
+}
